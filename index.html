@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kasper · Slides des 3 Lives Décembre</title>
+  <style>
+    @font-face { font-family: 'PJS'; src: url('fonts/plus-jakarta-sans-400-normal.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'PJS'; src: url('fonts/plus-jakarta-sans-600-normal.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'PJS'; src: url('fonts/plus-jakarta-sans-700-normal.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'JBM'; src: url('fonts/jetbrains-mono-500-normal.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+
+    :root {
+      --paper: #F4F3F2;
+      --card: #FFFFFF;
+      --ink: #110807;
+      --muted: #625C59;
+      --rule: rgba(17, 8, 7, 0.14);
+      --accent: #007A3D;
+      --accent-soft: #E8F5EE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'PJS', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+      padding: 16px 14px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+    }
+    .h-title { font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; }
+    .h-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-all {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      min-height: 44px; white-space: nowrap;
+    }
+    .btn-all:active { opacity: 0.85; }
+
+    .packs {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    .pack {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .pack-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pack-name { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+    .pack-badge {
+      font-family: 'JBM', monospace; font-size: 0.74rem; font-weight: 500;
+      background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .pack-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 110px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--rule); color: var(--ink); background: var(--paper);
+      min-height: 40px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--rule);
+    }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+    .tab {
+      border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      padding: 8px 13px; border-radius: 99px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; min-height: 38px;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search {
+      flex: 1; min-width: 210px; max-width: 340px;
+      padding: 9px 12px; border-radius: 9px; border: 1px solid var(--rule); background: var(--card);
+      font-family: inherit; font-size: 0.88rem; color: var(--ink); min-height: 40px;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .thumb-wrap {
+      aspect-ratio: 16 / 9; background: #0C1018; position: relative; cursor: pointer; overflow: hidden;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-meta {
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-info { min-width: 0; }
+    .card-num { font-family: 'JBM', monospace; font-size: 0.72rem; color: var(--muted); }
+    .card-title { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dl-mini {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 7px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--paper);
+      color: var(--ink); text-decoration: none; font-size: 0.76rem; font-weight: 600; flex-shrink: 0; min-height: 34px;
+    }
+
+    /* Lightbox */
+    .lb {
+      position: fixed; inset: 0; background: rgba(10, 10, 14, 0.97); z-index: 100;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; flex-direction: column; justify-content: space-between; padding: 14px;
+    }
+    .lb.open { display: flex; }
+    .lb-top { display: flex; align-items: center; justify-content: space-between; color: #fff; gap: 10px; }
+    .lb-caption { font-size: 0.88rem; font-weight: 600; }
+    .lb-close {
+      background: rgba(255,255,255,0.14); border: 0; color: #fff; width: 40px; height: 40px;
+      border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .lb-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 10px 0;
+    }
+    .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+    .lb-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+    .lb-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 0; padding: 10px 14px;
+      border-radius: 9px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 42px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+    }
+    .lb-btn.primary { background: var(--accent); }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .packs { grid-template-columns: 1fr; }
+      .search { max-width: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="h-title">Slides des 3 Lives Décembre</div>
+        <div class="h-sub" id="summaryLine">Chargement…</div>
+      </div>
+      <a class="btn-all" id="allZipBtn" href="#" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="allZipTxt">Tout télécharger (ZIP)</span>
+      </a>
+    </header>
+
+    <section class="packs" id="packs"></section>
+
+    <div class="controls">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="searchInput" type="search" placeholder="Filtrer (ex: cadeau, axi, 01h16, rdv)..." />
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <div class="lb" id="lb">
+    <div class="lb-top">
+      <div class="lb-caption" id="lbCap"></div>
+      <button class="lb-close" id="lbClose" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="lb-stage"><img id="lbImg" alt="Slide" /></div>
+    <div class="lb-bar">
+      <button class="lb-btn" id="lbPrev" aria-label="Précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg> Préc.</button>
+      <a class="lb-btn primary" id="lbDl" href="#" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> PNG</a>
+      <button class="lb-btn" id="lbNext" aria-label="Suivant">Suiv. <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+
+  <script>
+    const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    let DATA = null;
+    let activeTab = 'all';
+    let filtered = [];
+    let lbIndex = 0;
+
+    async function init() {
+      const res = await fetch('catalog.json');
+      DATA = await res.json();
+      const totalMain = DATA.groups.slice(0, 3).reduce((a, g) => a + g.count, 0);
+      const bonusCount = DATA.groups[3]?.count || 0;
+      document.getElementById('summaryLine').textContent = `${totalMain} slides + ${bonusCount} tableaux blancs/graphiques · 1080p PNG & PDF`;
+      const az = document.getElementById('allZipBtn');
+      az.href = DATA.allZip.url;
+      document.getElementById('allZipTxt').textContent = `Tout télécharger · ZIP (${DATA.allZip.mb} Mo)`;
+
+      const packsEl = document.getElementById('packs');
+      packsEl.innerHTML = DATA.groups.map(g => `
+        <div class="pack">
+          <div class="pack-top">
+            <div class="pack-name">${g.title}</div>
+            <div class="pack-badge">${g.count}</div>
+          </div>
+          <div class="pack-actions">
+            <a class="btn btn-primary" href="${g.zip}" download>${DL_ICON} ZIP (${g.zipMb} Mo)</a>
+            ${g.pdf ? `<a class="btn" href="${g.pdf}" download>${DL_ICON} PDF (${g.pdfMb} Mo)</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const tabsEl = document.getElementById('tabs');
+      const tabList = [{ key: 'all', label: `Toutes (${DATA.items.length})` }]
+        .concat(DATA.groups.map(g => ({ key: g.key, label: `${g.tab} (${g.count})` })));
+      tabsEl.innerHTML = tabList.map(t => `<button class="tab ${t.key === activeTab ? 'active' : ''}" data-key="${t.key}">${t.label}</button>`).join('');
+      tabsEl.addEventListener('click', e => {
+        const btn = e.target.closest('.tab');
+        if (!btn) return;
+        activeTab = btn.dataset.key;
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.key === activeTab));
+        renderGrid();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderGrid);
+      document.getElementById('lbClose').onclick = closeLb;
+      document.getElementById('lbPrev').onclick = () => showLb(lbIndex - 1);
+      document.getElementById('lbNext').onclick = () => showLb(lbIndex + 1);
+      document.getElementById('lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('lb').classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+        if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+      });
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      filtered = DATA.items.filter(it => {
+        if (activeTab !== 'all' && it.group !== activeTab) return false;
+        if (q && !(`${it.label} ${it.ts} ${it.groupLabel} #${it.num}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById('grid');
+      grid.innerHTML = filtered.map((it, i) => `
+        <article class="card">
+          <div class="thumb-wrap" data-idx="${i}">
+            <img src="${it.thumb}" alt="${it.label}" loading="lazy" />
+          </div>
+          <div class="card-meta">
+            <div class="card-info">
+              <div class="card-num">${it.groupLabel} · #${String(it.num).padStart(3,'0')} · ${it.ts}</div>
+              <div class="card-title" title="${it.label}">${it.label}</div>
+            </div>
+            <a class="dl-mini" href="${it.file}" download="${it.dlName}">${DL_ICON} PNG</a>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.thumb-wrap').forEach(el => {
+        el.onclick = () => { lbIndex = Number(el.dataset.idx); openLb(); };
+      });
+    }
+
+    function openLb() { document.getElementById('lb').classList.add('open'); showLb(lbIndex); }
+    function closeLb() { document.getElementById('lb').classList.remove('open'); }
+    function showLb(i) {
+      if (!filtered.length) return;
+      lbIndex = (i + filtered.length) % filtered.length;
+      const it = filtered[lbIndex];
+      document.getElementById('lbImg').src = it.file;
+      document.getElementById('lbCap').textContent = `${it.groupLabel} · #${String(it.num).padStart(3,'0')} (${it.ts}) — ${it.label}`;
+      const dl = document.getElementById('lbDl');
+      dl.href = it.file;
+      dl.download = it.dlName;
+    }
+
+    init();
+  </script>
+</body>
+</html>
